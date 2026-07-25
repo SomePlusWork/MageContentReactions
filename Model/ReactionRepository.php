@@ -19,6 +19,7 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use SomePlus\MageContentReactions\Api\Data\ReactionInterface;
 use SomePlus\MageContentReactions\Model\ResourceModel\Reaction as ReactionResource;
 use SomePlus\MageContentReactions\Model\ResourceModel\Reaction\CollectionFactory;
+use SomePlus\MageContentReactions\Model\ReactionFactory;
 
 /**
  * Class ReactionRepository
@@ -49,7 +50,9 @@ class ReactionRepository
     public function save(ReactionInterface $reaction): ReactionInterface
     {
         try {
-            $this->resource->save($reaction);
+            /** @var \Magento\Framework\Model\AbstractModel $reactionModel */
+            $reactionModel = $reaction;
+            $this->resource->save($reactionModel);
         } catch (\Exception $e) {
             throw new CouldNotSaveException(
                 __('Could not save reaction: %1', $e->getMessage()),
@@ -69,7 +72,9 @@ class ReactionRepository
     public function getById(int $reactionId): ReactionInterface
     {
         $reaction = $this->reactionFactory->create();
-        $this->resource->load($reaction, $reactionId);
+        /** @var \Magento\Framework\Model\AbstractModel $reactionModel */
+        $reactionModel = $reaction;
+        $this->resource->load($reactionModel, $reactionId);
         if (!$reaction->getReactionId()) {
             throw new NoSuchEntityException(
                 __('Reaction with id "%1" does not exist.', $reactionId)
@@ -88,7 +93,9 @@ class ReactionRepository
     public function delete(ReactionInterface $reaction): bool
     {
         try {
-            $this->resource->delete($reaction);
+            /** @var \Magento\Framework\Model\AbstractModel $reactionModel */
+            $reactionModel = $reaction;
+            $this->resource->delete($reactionModel);
         } catch (\Exception $e) {
             throw new CouldNotDeleteException(
                 __('Could not delete reaction: %1', $e->getMessage()),

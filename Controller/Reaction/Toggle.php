@@ -223,8 +223,9 @@ class Toggle implements HttpPostActionInterface, CsrfAwareActionInterface
         try {
             switch ($entityType) {
                 case ReactionInterface::ENTITY_TYPE_CMS_PAGE:
+                    /** @var \Magento\Cms\Model\Page $page */
                     $page = $this->pageRepository->getById($entityId);
-                    return $page->isActive();
+                    return (bool) $page->isActive();
                     
                 // Add other entity type validations as needed
                 case ReactionInterface::ENTITY_TYPE_BLOG_POST:

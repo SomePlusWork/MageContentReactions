@@ -37,17 +37,17 @@ class Reactions extends Template
     /**
      * @var array|null
      */
-    private ?array $reactionCounts = null;
+    protected ?array $reactionCounts = null;
 
     /**
      * @var string|null
      */
-    private ?string $userReaction = null;
+    protected ?string $userReaction = null;
 
     /**
      * @var bool
      */
-    private bool $dataLoaded = false;
+    protected bool $dataLoaded = false;
 
     /**
      * @param Context $context
