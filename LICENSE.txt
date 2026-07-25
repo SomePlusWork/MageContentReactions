@@ -1,0 +1,29 @@
+End User License Agreement (EULA) for MageContentReactions
+
+This End User License Agreement ("EULA") is a legal agreement between you and SomePlus ("Developer") for the software product MageContentReactions ("Software").
+
+1. LICENSE GRANT
+Developer grants you a non-exclusive, non-transferable license to use the Software on a single Magento installation (including development and staging environments associated with that single production store), subject to the terms of this EULA.
+
+2. RESTRICTIONS
+- You may not redistribute, sell, sub-license, rent, or lease the Software.
+- You may not remove or alter any copyright notices or branding from the Software.
+- You may modify the code for the sole purpose of adapting it to your own Magento store needs, but any such modifications do not change the ownership of the Software.
+
+3. OWNERSHIP
+SomePlus retains all rights, title, and interest in and to the Software, including all intellectual property rights. The Software is protected by copyright laws and international copyright treaties.
+
+4. WARRANTY DISCLAIMER
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. SOMEPLUS DOES NOT WARRANT THAT THE SOFTWARE WILL MEET YOUR REQUIREMENTS OR THAT ITS OPERATION WILL BE UNINTERRUPTED OR ERROR-FREE.
+
+5. LIMITATION OF LIABILITY
+IN NO EVENT SHALL SOMEPLUS BE LIABLE FOR ANY DAMAGES (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS, BUSINESS INTERRUPTION, OR LOSS OF BUSINESS INFORMATION) ARISING OUT OF THE USE OF OR INABILITY TO USE THIS PRODUCT.
+
+6. TERMINATION
+This license is effective until terminated. Your rights under this EULA will terminate automatically without notice if you fail to comply with any of its terms.
+
+7. FUTURE PRICING
+This license applies to the version of the Software you have acquired. Developer reserves the right to release future versions or updates under different license terms or price points.
+
+Copyright (c) 2024 SomePlus. All rights reserved.
+For support or inquiries: https://someplus.work/

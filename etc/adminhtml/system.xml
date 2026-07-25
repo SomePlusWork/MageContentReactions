@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SomePlus MageContentReactions Admin System Configuration
+ *
+ * @category  SomePlus
+ * @package   SomePlus_MageContentReactions
+ * @author    SomePlus
+ * @copyright Copyright (c) 2024 SomePlus
+ * @license   https://someplus.work/license Commercial License
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="someplus" translate="label" sortOrder="900">
+            <label>SomePlus</label>
+        </tab>
+        <section id="someplus_contentreactions" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Content Reactions</label>
+            <tab>someplus</tab>
+            <resource>SomePlus_MageContentReactions::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable or disable content reactions functionality.</comment>
+                </field>
+                <field id="allow_guest" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow Guest Reactions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Allow non-logged-in visitors to add reactions.</comment>
+                </field>
+                <field id="reaction_types" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reaction Types</label>
+                    <comment>Comma-separated list of reaction types: like, love, haha, wow, sad, celebrate</comment>
+                </field>
+            </group>
+            <group id="display" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Display Settings</label>
+                <field id="show_on_cms_pages" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show on CMS Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Display reactions on CMS pages.</comment>
+                </field>
+                <field id="excluded_pages" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Excluded Page Identifiers</label>
+                    <comment>Enter CMS page identifiers to exclude (one per line).</comment>
+                    <depends>
+                        <field id="show_on_cms_pages">1</field>
+                    </depends>
+                </field>
+                <field id="position" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Position</label>
+                    <source_model>SomePlus\MageContentReactions\Model\Config\Source\Position</source_model>
+                </field>
+                <field id="show_counts" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Reaction Counts</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Display the number of reactions for each type.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

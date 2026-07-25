@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SomePlus MageContentReactions Frontend Routes
+ *
+ * @category  SomePlus
+ * @package   SomePlus_MageContentReactions
+ * @author    SomePlus
+ * @copyright Copyright (c) 2024 SomePlus
+ * @license   https://someplus.work/license Commercial License
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="contentreactions" frontName="contentreactions">
+            <module name="SomePlus_MageContentReactions"/>
+        </route>
+    </router>
+</config>

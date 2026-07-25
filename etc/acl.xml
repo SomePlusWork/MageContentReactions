@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SomePlus MageContentReactions ACL Configuration
+ *
+ * @category  SomePlus
+ * @package   SomePlus_MageContentReactions
+ * @author    SomePlus
+ * @copyright Copyright (c) 2024 SomePlus
+ * @license   https://someplus.work/license Commercial License
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="SomePlus_MageContentReactions::config" title="Content Reactions" sortOrder="100"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

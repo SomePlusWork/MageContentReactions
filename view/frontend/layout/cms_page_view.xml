@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SomePlus MageContentReactions CMS Page Layout
+ *
+ * @category  SomePlus
+ * @package   SomePlus_MageContentReactions
+ * @author    SomePlus
+ * @copyright Copyright (c) 2024 SomePlus
+ * @license   https://someplus.work/license Commercial License
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="SomePlus_MageContentReactions::css/reactions.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SomePlus\MageContentReactions\Block\Reactions"
+                   name="someplus.content.reactions"
+                   template="SomePlus_MageContentReactions::reactions.phtml"
+                   after="cms_page"
+                   ifconfig="someplus_contentreactions/general/enabled"/>
+        </referenceContainer>
+    </body>
+</page>

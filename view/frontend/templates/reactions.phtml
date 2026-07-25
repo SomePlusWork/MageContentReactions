@@ -1,0 +1,62 @@
+<?php
+/**
+ * SomePlus MageContentReactions Reactions Template
+ *
+ * @var \SomePlus\MageContentReactions\Block\Reactions $block
+ */
+
+if (!$block->shouldRender()) {
+    return;
+}
+
+$reactionTypes = $block->getReactionTypes();
+$entityType = $block->getEntityType();
+$entityId = $block->getEntityId();
+$showCounts = $block->shouldShowCounts();
+
+// Build config without user-specific data (will be loaded via AJAX)
+$jsonConfig = json_encode([
+    'entityType' => $entityType,
+    'entityId' => $entityId,
+    'toggleUrl' => $block->getToggleUrl(),
+    'countsUrl' => $block->getCountsUrl(),
+    'reactionTypes' => $reactionTypes,
+    'showCounts' => $showCounts,
+    'isLoggedIn' => $block->isLoggedIn(),
+    'guestAllowed' => $block->isGuestAllowed(),
+    'loadOnInit' => true // Flag to load data via AJAX on page load
+]);
+?>
+
+<div class="someplus-reactions-container" 
+     id="someplus-reactions-<?= $block->escapeHtmlAttr($entityId) ?>"
+     data-mage-init='{"SomePlus_MageContentReactions/js/reactions": <?= /* @noEscape */ $jsonConfig ?>}'>
+    
+    <div class="reactions-wrapper">
+        <div class="reactions-title">
+            <span><?= $block->escapeHtml(__('How was this content?')) ?></span>
+        </div>
+        
+        <div class="reactions-buttons">
+            <?php foreach ($reactionTypes as $type => $details): ?>
+                <button type="button" 
+                        class="reaction-btn" 
+                        data-reaction-type="<?= $block->escapeHtmlAttr($type) ?>"
+                        title="<?= $block->escapeHtmlAttr($details['label']) ?>">
+                    <span class="reaction-emoji"><?= /* @noEscape */ $details['emoji'] ?></span>
+                    <?php if ($showCounts): ?>
+                        <span class="reaction-count" data-count="0"></span>
+                    <?php endif; ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        
+        <div class="reactions-total">
+            <span class="total-count" data-total="0"></span>
+        </div>
+        
+        <div class="reactions-message" style="display: none;">
+            <span class="message-text"></span>
+        </div>
+    </div>
+</div>

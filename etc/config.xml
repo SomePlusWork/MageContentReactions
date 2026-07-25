@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SomePlus MageContentReactions Default Configuration
+ *
+ * @category  SomePlus
+ * @package   SomePlus_MageContentReactions
+ * @author    SomePlus
+ * @copyright Copyright (c) 2024 SomePlus
+ * @license   https://someplus.work/license Commercial License
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <someplus_contentreactions>
+            <general>
+                <enabled>1</enabled>
+                <allow_guest>1</allow_guest>
+                <reaction_types>like,love,haha,wow,sad,celebrate</reaction_types>
+            </general>
+            <display>
+                <show_on_cms_pages>1</show_on_cms_pages>
+                <position>after_content</position>
+                <show_counts>1</show_counts>
+            </display>
+        </someplus_contentreactions>
+    </default>
+</config>
