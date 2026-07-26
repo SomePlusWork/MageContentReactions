@@ -1,5 +1,16 @@
 # Release Notes
 
+## [1.0.4] - 2026-07-26
+### Fixed
+- Fixed PHPCS code standards forbidden assert() usage in ReactionRepository
+- Fixed template escaping methods in reactions.phtml
+- Added ReactionFactory and CollectionFactory for standalone PHPStan compliance
+- Added unit test suite and phpunit.xml.dist configuration
+
+## [1.0.3] - 2026-07-26
+### Fixed
+- Code quality and compatibility improvements
+
 ## [1.0.0] - 2024-01-13
 ### Added
 - Initial release of MageContentReactions for Adobe Commerce.

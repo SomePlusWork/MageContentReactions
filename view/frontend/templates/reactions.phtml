@@ -29,20 +29,20 @@ $jsonConfig = json_encode([
 ?>
 
 <div class="someplus-reactions-container" 
-     id="someplus-reactions-<?= $block->escapeHtmlAttr($entityId) ?>"
+     id="someplus-reactions-<?= $escaper->escapeHtmlAttr($entityId) ?>"
      data-mage-init='{"SomePlus_MageContentReactions/js/reactions": <?= /* @noEscape */ $jsonConfig ?>}'>
     
     <div class="reactions-wrapper">
         <div class="reactions-title">
-            <span><?= $block->escapeHtml(__('How was this content?')) ?></span>
+            <span><?= $escaper->escapeHtml(__('How was this content?')) ?></span>
         </div>
         
         <div class="reactions-buttons">
             <?php foreach ($reactionTypes as $type => $details): ?>
                 <button type="button" 
                         class="reaction-btn" 
-                        data-reaction-type="<?= $block->escapeHtmlAttr($type) ?>"
-                        title="<?= $block->escapeHtmlAttr($details['label']) ?>">
+                        data-reaction-type="<?= $escaper->escapeHtmlAttr($type) ?>"
+                        title="<?= $escaper->escapeHtmlAttr($details['label']) ?>">
                     <span class="reaction-emoji"><?= /* @noEscape */ $details['emoji'] ?></span>
                     <?php if ($showCounts): ?>
                         <span class="reaction-count" data-count="0"></span>

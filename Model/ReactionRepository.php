@@ -31,12 +31,10 @@ class ReactionRepository
     /**
      * @param ReactionResource $resource
      * @param ReactionFactory $reactionFactory
-     * @param CollectionFactory $collectionFactory
      */
     public function __construct(
         private readonly ReactionResource $resource,
-        private readonly ReactionFactory $reactionFactory,
-        private readonly CollectionFactory $collectionFactory
+        private readonly ReactionFactory $reactionFactory
     ) {
     }
 
@@ -49,8 +47,10 @@ class ReactionRepository
      */
     public function save(ReactionInterface $reaction): ReactionInterface
     {
+        if (!$reaction instanceof \Magento\Framework\Model\AbstractModel) {
+            throw new CouldNotSaveException(__('Invalid model instance provided.'));
+        }
         try {
-            assert($reaction instanceof \Magento\Framework\Model\AbstractModel);
             $this->resource->save($reaction);
         } catch (\Exception $e) {
             throw new CouldNotSaveException(
@@ -70,8 +70,8 @@ class ReactionRepository
      */
     public function getById(int $reactionId): ReactionInterface
     {
+        /** @var Reaction $reaction */
         $reaction = $this->reactionFactory->create();
-        assert($reaction instanceof \Magento\Framework\Model\AbstractModel);
         $this->resource->load($reaction, $reactionId);
         if (!$reaction->getReactionId()) {
             throw new NoSuchEntityException(
@@ -90,8 +90,10 @@ class ReactionRepository
      */
     public function delete(ReactionInterface $reaction): bool
     {
+        if (!$reaction instanceof \Magento\Framework\Model\AbstractModel) {
+            throw new CouldNotDeleteException(__('Invalid model instance provided.'));
+        }
         try {
-            assert($reaction instanceof \Magento\Framework\Model\AbstractModel);
             $this->resource->delete($reaction);
         } catch (\Exception $e) {
             throw new CouldNotDeleteException(
@@ -132,6 +134,7 @@ class ReactionRepository
     ): ?ReactionInterface {
         $data = $this->resource->getByEntityAndUser($entityType, $entityId, $sessionId, $customerId);
         if ($data) {
+            /** @var Reaction $reaction */
             $reaction = $this->reactionFactory->create();
             $reaction->setData($data);
             return $reaction;
@@ -205,6 +208,7 @@ class ReactionRepository
         }
 
         // No existing reaction - add new one
+        /** @var Reaction $reaction */
         $reaction = $this->reactionFactory->create();
         $reaction->setEntityType($entityType)
             ->setContentEntityId($entityId)
